@@ -63,7 +63,7 @@
 /* Center the gear on the Korean title, excluding its English subtitle. */
 :root[data-theme="snu"] .site-title .settings-link {
   align-self: flex-start;
-  margin-top: calc((var(--snu-title-line) - 24px) / 2);
+  margin-top: calc((var(--snu-title-line) - var(--settings-size)) / 2);
 }
 
 :root[data-theme="snu"] .site-title h1 {

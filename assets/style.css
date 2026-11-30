@@ -63,13 +63,18 @@ body { margin: 0; }
 .widget { max-width: 1080px; margin: 0 auto; padding: 16px; }
 .heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; }
 h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.025em; }
-.site-title { display: flex; align-items: center; gap: 2px; height: 28px; }
+.site-title { display: flex; align-items: center; gap: 0; height: 28px; }
 .site-title h1 { display: flex; align-items: center; height: 28px; line-height: 20px; }
-.settings-link { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; color: var(--muted); }
-.settings-link svg { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+/* 16px icon in a 32px target; the box may overhang the 28px title row, which stays centered on it. */
+.settings-link { --settings-size: 32px; display: grid; place-items: center; flex: none; width: var(--settings-size); height: var(--settings-size); border-radius: 6px; color: var(--muted); }
+.settings-link svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .settings-link:hover { color: var(--text); background: var(--hover); }
 .settings-link:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
-#context { display: flex; align-items: center; height: 28px; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; }
+/* Every label shares one cell with an invisible copy of the widest possible label, so the box keeps
+   one width and the arrows never move; tabular digits make that widest label well defined. */
+#context { display: grid; grid-template-areas: "label"; align-items: center; justify-items: center; height: 28px; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#context > span { grid-area: label; }
+.context-measure { visibility: hidden; }
 .meal-navigation { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .meal-arrow { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; }
 .meal-arrow svg { display: block; width: 14px; height: 14px; transform: translateY(.5px); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

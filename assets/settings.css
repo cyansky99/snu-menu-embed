@@ -20,9 +20,6 @@
 .bulk-action:active:not(:disabled) { background: var(--toggle-bg); }
 .bulk-action:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 .bulk-action:disabled { opacity: .4; cursor: default; }
-#context { display: grid; grid-template-areas: "label"; align-items: center; }
-#context > span { grid-area: label; }
-.context-measure { visibility: hidden; }
 .context-theme { justify-self: center; }
 #other-restaurants .restaurant-name,
 #other-restaurants h2::before,
