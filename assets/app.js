@@ -1,4 +1,4 @@
-import { mealLabels, restaurantColors, displayContext, adjacentMeal, parseLine } from "./menu.js?v=restaurant-palette-23";
+import { mealLabels, restaurantColors, displayContext, adjacentMeal, parseLine } from "./menu.js?v=buffet-sections-40";
 import { packCards } from "./layout.js?v=card-spacing-13";
 import { restaurantCatalog, restaurantGroups, moveRestaurant } from "./selection.js?v=settings-order-18";
 
@@ -266,20 +266,29 @@ function render() {
   const dateLabel = new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short",
   }).format(new Date(`${context.date}T12:00:00+09:00`));
-  const contextLabel = `${dateLabel} · ${mealLabels[context.meal]}`;
+  // Only the meal name is set a little bolder; size and color stay with the date.
+  // One wrapper keeps the label a single flex item, so the space before the meal isn't trimmed.
+  const contextLabel = () => {
+    const label = document.createElement("span");
+    const meal = document.createElement("span");
+    meal.className = "context-meal";
+    meal.textContent = mealLabels[context.meal];
+    label.append(`${dateLabel} · `, meal);
+    return [label];
+  };
   if (settingsMode) {
     // Invisible date text preserves the exact meal-label width in the shared header.
     const measure = document.createElement("span");
     measure.className = "context-measure";
     measure.setAttribute("aria-hidden", "true");
-    measure.textContent = contextLabel;
+    measure.replaceChildren(...contextLabel());
     const theme = document.createElement("span");
     theme.className = "context-theme";
     theme.textContent = themeLabels[window.menuTheme.get()];
     theme.title = window.menuTheme.get() === "auto" ? "기기·브라우저 설정에 맞춤" : "화면 테마";
     contextElement.replaceChildren(measure, theme);
   } else {
-    contextElement.textContent = contextLabel;
+    contextElement.replaceChildren(...contextLabel());
   }
   for (const [selector, base] of [
     ["#cooperative-source", "https://snuco.snu.ac.kr/foodmenu/"],

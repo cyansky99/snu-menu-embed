@@ -7,8 +7,8 @@
   --card: #fff;
   --text: #30313c;
   --muted: #666666;
-  --subtle: #74746f;
-  --attribution: #74746f;
+  --subtle: #6a6a65;
+  --attribution: #6a6a65;
   --border: #e0dfd5;
   --hover: #eae9dd;
   --button-bg: #0f0f70;
@@ -118,7 +118,7 @@
 }
 
 :root[data-theme="snu"] .price {
-  color: #787774;
+  color: #686763;
 }
 
 :root[data-theme="snu"] .settings-link.is-active {

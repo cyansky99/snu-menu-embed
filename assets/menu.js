@@ -43,5 +43,7 @@ export function parseLine(line) {
   const section = line.match(/^<([^>]+)>\s*(.*)$/);
   if (section) return { name: section[1], price: section[2], section: true, noMeat };
   const priced = line.match(/^(.*?)\s*[:：]\s*([\d,]+\s*원)\s*$/);
+  // A priced buffet line (아워홈 "세미양식부페 : 5,000원") heads the dishes below it, like 302동's "<뷔페> 6,500원".
+  if (priced && /(뷔페|부페)$/.test(priced[1])) return { name: priced[1], price: priced[2], section: true, noMeat };
   return { name: priced ? priced[1] : line, price: priced ? priced[2] : "", section: false, noMeat };
 }

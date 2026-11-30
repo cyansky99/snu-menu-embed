@@ -1,11 +1,11 @@
 :root {
   --text: #37352f;
   --canvas: #fff;
-  --muted: #787774;
+  --muted: #686763;
   --hover: #f1f1ef;
   --border: #e7e6e4;
-  --subtle: #9b9a97;
-  --attribution: #b4b2ae;
+  --subtle: #73726e;
+  --attribution: #73726e;
   --button-border: #e1e1dc;
   --button-bg: #f7f7f5;
   --button-text: #666560;
@@ -56,6 +56,9 @@
 }
 
 * { box-sizing: border-box; }
+/* Meals differ in length; always reserving the scrollbar's lane keeps the page from jumping sideways
+   when switching meals makes the page start or stop scrolling. */
+html { scrollbar-gutter: stable; }
 body { margin: 0; }
 .widget { max-width: 1080px; margin: 0 auto; padding: 16px; }
 .heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; }
@@ -73,6 +76,7 @@ h1 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.025em; }
 .meal-arrow:hover:not(:disabled) { color: var(--text); background: var(--hover); }
 .meal-arrow:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 .meal-arrow:disabled { opacity: .25; cursor: default; }
+.context-meal { font-weight: 600; }
 #status { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 [hidden] { display: none !important; }
 .restaurants { --card-columns: 3; --card-gap: 12px; display: grid; grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr)); gap: var(--card-gap); align-items: start; }
@@ -102,6 +106,10 @@ h2 > .restaurant-hours { position: relative; top: 1px; }
 .menu-line.section:not(:first-child):not(.supplement) { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
 .menu-line.supplement { margin-top: 12px; }
 .empty { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+/* Selected restaurants always keep a card; without a menu it shrinks to the name and a note. */
+.restaurant:has(> .empty) { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.restaurant:has(> .empty) > h2 { flex: 1 1 auto; min-width: 0; margin: 0; }
+.restaurant:has(> .empty) > .empty { flex: none; white-space: nowrap; line-height: 20px; }
 .attribution { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; margin-top: 8px; text-align: right; font-size: 10px; line-height: 1.5; color: var(--attribution); }
 .menu-sources { white-space: nowrap; }
 .attribution a { color: var(--attribution); text-decoration: none; }
