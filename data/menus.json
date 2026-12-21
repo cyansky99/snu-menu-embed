@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-21T00:28:58+09:00",
+  "fetchedAt": "2026-12-21T15:36:33+09:00",
   "days": {
     "2026-12-20": {
       "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-20&orderby=DESC",
@@ -220,25 +220,6 @@
             "breakfast": "",
             "lunch": "11:00 – 14:00",
             "dinner": ""
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-21&orderby=DESC"
-        },
-        {
-          "name": "302동식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "<뷔페> 6,500원\n모둠햄부대찌개 & 라면사리\n치킨너겟\n시금치토마토발사믹샐러드\n물만두\n김자반\n그린샐러드&오늘의차",
-            "dinner": "<뷔페> 6,500원\n불고기필라프 & 소스\n등심돈까스\n참깨소스냉두부\n봄동겉절이\n유부미소국\n그린샐러드&오늘의차"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:30 – 13:30",
-            "dinner": "17:00 – 18:30"
           },
           "sections": {
             "breakfast": [],
