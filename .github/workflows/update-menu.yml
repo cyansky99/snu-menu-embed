@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      partial: ${{ steps.fetch.outputs.partial }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -33,9 +35,18 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch menus
+        id: fetch
         # Code pushes deploy the checked-in data without depending on source sites.
         if: github.event_name != 'push'
-        run: python scripts/fetch_menu.py
+        # Status 3 means some sources failed: deploy the rest, then fail in "report".
+        run: |
+          status=0
+          python scripts/fetch_menu.py || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "partial=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$status"
 
       - name: Commit updated data
         if: github.event_name != 'push'
@@ -83,3 +94,15 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages
+
+  report:
+    # Runs after a successful deploy so a broken source still turns the run red.
+    needs: [build, deploy]
+    if: needs.build.outputs.partial == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Report failed menu sources
+        run: |
+          echo "::error::Some menu sources failed. The site was deployed with the remaining data; see the warnings from the build job."
+          exit 1

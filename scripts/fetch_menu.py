@@ -7,6 +7,9 @@ https://snudorm.snu.ac.kr/생활관소개/생활안내/식단/
 
 A source that fails for a date keeps its rows from the existing output file when
 it has them, and is reported as a GitHub Actions warning either way.
+
+Exit status: 0 when every request succeeded, 3 when the file was updated but some
+requests failed, 1 when nothing was updated.
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ DORM_SOURCE_URL = (
     "/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/"
 )
 SOURCE_URLS = {"cooperative": SOURCE_URL, "dormitory": DORM_SOURCE_URL}
+PARTIAL_FAILURE = 3  # Exit status; argparse already uses 2.
 RETRY_DELAYS = (2, 4, 8)  # Seconds to wait before the second, third, and fourth attempt.
 SEOUL = ZoneInfo("Asia/Seoul")
 EXCLUDED_RESTAURANTS = {"버거운버거", "공대간이식당", "75-1동 4층 푸드코트", "220동식당"}
@@ -517,7 +521,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     note = f" ({failed} of {fetched + failed} requests failed; see warnings)" if failed else ""
     print(f"Updated {len(days)} days in {args.output}{note}")
-    return 0
+    return PARTIAL_FAILURE if failed else 0
 
 
 if __name__ == "__main__":
