@@ -3,7 +3,10 @@
 
 Sources are the official SNU Cooperative and residence hall food menu pages:
 https://snuco.snu.ac.kr/foodmenu/
-https://snudorm.snu.ac.kr/foodmenu/
+https://snudorm.snu.ac.kr/생활관소개/생활안내/식단/
+
+A source that fails for a date keeps its rows from the existing output file when
+it has them, and is reported as a GitHub Actions warning either way.
 """
 
 from __future__ import annotations
@@ -11,19 +14,29 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import ssl
 import sys
+import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
 from typing import Sequence
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
 SOURCE_URL = "https://snuco.snu.ac.kr/foodmenu/"
-DORM_SOURCE_URL = "https://snudorm.snu.ac.kr/foodmenu/"
+# 생활관소개/생활안내/식단, percent-encoded because urllib only sends ASCII URLs.
+DORM_SOURCE_URL = (
+    "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C"
+    "/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/"
+)
+SOURCE_URLS = {"cooperative": SOURCE_URL, "dormitory": DORM_SOURCE_URL}
+RETRY_DELAYS = (2, 4, 8)  # Seconds to wait before the second, third, and fourth attempt.
 SEOUL = ZoneInfo("Asia/Seoul")
 EXCLUDED_RESTAURANTS = {"버거운버거", "공대간이식당", "75-1동 4층 푸드코트", "220동식당"}
 MEAL_LABELS = {
@@ -65,6 +78,7 @@ class MenuTableParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.found_menu_root = False
         self.found_menu_table = False
+        self.found_rows = False
         self._in_menu_table = False
         self._in_tbody = False
         self._in_row = False
@@ -95,6 +109,7 @@ class MenuTableParser(HTMLParser):
         if self._in_menu_table and tag == "tbody":
             self._in_tbody = True
         elif self._in_tbody and tag == "tr":
+            self.found_rows = True
             self._in_row = True
             self._row = {}
         elif self._in_row and tag == "td":
@@ -145,21 +160,36 @@ class MenuTableParser(HTMLParser):
 
 
 def parse_menu_html(html: str) -> list[RestaurantMenu]:
+    """Return the table's restaurants; an empty table body means no menu was posted."""
     parser = MenuTableParser()
     parser.feed(html)
     parser.close()
 
     if not parser.found_menu_table:
         raise ValueError("Could not find the menu table on the source page.")
-    if not parser.rows:
-        raise ValueError("The menu table did not contain any restaurant data.")
+    if parser.found_rows and not parser.rows:
+        raise ValueError("The menu table rows did not contain any restaurant names.")
 
     return parser.rows
+
+
+def warn(message: str) -> None:
+    """Print a GitHub Actions warning annotation (a plain log line elsewhere)."""
+    data = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::warning::{data}", flush=True)
+
+
+def _is_transient(error: Exception) -> bool:
+    if isinstance(error, HTTPError):
+        return error.code >= 500 or error.code in (408, 429)
+    cause = error.reason if isinstance(error, URLError) else error
+    return not isinstance(cause, ssl.SSLCertVerificationError)
 
 
 def fetch_menu_html(
     menu_date: date, timeout: float = 20.0, *, source_url: str = SOURCE_URL
 ) -> tuple[str, str]:
+    """Return the page and its URL, retrying transient errors; failures name the URL."""
     query = urlencode({"date": menu_date.isoformat(), "orderby": "DESC"})
     url = f"{source_url}?{query}"
     request = Request(
@@ -171,20 +201,36 @@ def fetch_menu_html(
         },
     )
 
-    with urlopen(request, timeout=timeout) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace"), url
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                charset = response.headers.get_content_charset() or "utf-8"
+                return response.read().decode(charset, errors="replace"), url
+        except (OSError, HTTPException) as error:  # Includes failures while reading the body.
+            detail = f"{type(error).__name__}: {error}"
+            if attempt == len(RETRY_DELAYS) or not _is_transient(error):
+                attempts = f"attempt {attempt + 1} of {len(RETRY_DELAYS) + 1}"
+                raise RuntimeError(f"{url}: {detail} ({attempts})") from error
+            delay = RETRY_DELAYS[attempt]
+            print(f"Retrying {url} in {delay}s after {detail}", file=sys.stderr)
+            time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 def _restaurant_base_name(name: str) -> str:
     return re.sub(r"\s*\(\d{3,4}-\d{4}\)\s*$", "", name).strip()
 
 
-def parse_ourhome_menu(html: str) -> RestaurantMenu:
-    for restaurant in parse_menu_html(html):
+def parse_ourhome_menu(html: str, url: str = "the residence hall menu page") -> RestaurantMenu:
+    """Return Ourhome's row, or an empty one when the page has no menu for it."""
+    menus = parse_menu_html(html)
+    for restaurant in menus:
         if re.sub(r"\s+", "", restaurant.name) == "아워홈(901동)":
             return RestaurantMenu("아워홈", restaurant.breakfast, restaurant.lunch, restaurant.dinner)
-    raise ValueError("Could not find Ourhome (901) on the residence hall menu page.")
+    if menus:
+        names = ", ".join(restaurant.name for restaurant in menus)
+        warn(f"No Ourhome (901) row among [{names}] at {url}; showing Ourhome without a menu.")
+    return RestaurantMenu("아워홈", "", "", "")
 
 
 OPERATING_HOURS_LINE = re.compile(r"^\s*※?\s*운영\s*시간")
@@ -374,6 +420,29 @@ def parse_date(value: str) -> date:
         raise argparse.ArgumentTypeError("Date must use the YYYY-MM-DD format.") from error
 
 
+def previous_days(path: Path) -> dict:
+    """Return the days of the existing output file, for carrying over failed sources."""
+    try:
+        days = json.loads(path.read_text(encoding="utf-8"))["days"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    return days if isinstance(days, dict) else {}
+
+
+def carried_over(day: object, key: str) -> tuple[str, list[dict]] | None:
+    """Return the URL and rows an earlier run stored for one source of a day, if any.
+
+    Rows are matched against the URL that run recorded, not against today's source URL.
+    """
+    if not isinstance(day, dict) or not isinstance(day.get("sources"), dict):
+        return None
+    url = day["sources"].get(key)
+    rows = day.get("restaurants")
+    if not url or not isinstance(rows, list):
+        return None
+    return url, [row for row in rows if isinstance(row, dict) and row.get("source") == url]
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -386,27 +455,50 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     first_date = args.date or datetime.now(SEOUL).date()
+    previous = previous_days(args.output)
     days = {}
+    fetched = failed = 0
     try:
         for offset in (-1, 0, 1):
             menu_date = first_date + timedelta(days=offset)
-            html, source_url = fetch_menu_html(menu_date)
-            menus = parse_menu_html(html)
-            dorm_html, dorm_source_url = fetch_menu_html(menu_date, source_url=DORM_SOURCE_URL)
-            ourhome = parse_ourhome_menu(dorm_html)
-            restaurants = build_restaurants(menus)
-            for restaurant in restaurants:
-                restaurant["source"] = source_url
-            dorm_restaurants = build_restaurants([ourhome])
-            for restaurant in dorm_restaurants:
-                restaurant["source"] = dorm_source_url
+            day_key = menu_date.isoformat()
+            sources: dict[str, str] = {}
+            restaurants: list[dict] = []
+            for key, base_url in SOURCE_URLS.items():
+                url = None
+                try:
+                    html, url = fetch_menu_html(menu_date, source_url=base_url)
+                    menus = (parse_menu_html(html) if key == "cooperative"
+                             else [parse_ourhome_menu(html, url)])
+                    rows = build_restaurants(menus)
+                    for restaurant in rows:
+                        restaurant["source"] = url
+                    fetched += 1
+                except Exception as error:
+                    failed += 1
+                    # Fetch errors already name the URL; parse errors do not.
+                    detail = str(error) if url is None else f"{url}: {error}"
+                    kept = carried_over(previous.get(day_key), key)
+                    if kept is None:
+                        warn(f"{key} menu for {day_key} failed and the existing data has "
+                             f"nothing to carry over, so it is left out: {detail}")
+                        continue
+                    url, rows = kept
+                    warn(f"{key} menu for {day_key} failed; kept the {len(rows)} row(s) "
+                         f"of the previous update instead: {detail}")
+                sources[key] = url
+                restaurants += rows
 
-            days[menu_date.isoformat()] = {
-                "source": source_url,
-                "sources": {"cooperative": source_url, "dormitory": dorm_source_url},
-                "restaurants": restaurants + dorm_restaurants,
-            }
+            # A day no source could provide is omitted, like a date outside the window.
+            if sources:
+                days[day_key] = {
+                    "source": sources.get("cooperative", ""),
+                    "sources": sources,
+                    "restaurants": restaurants,
+                }
 
+        if not fetched:
+            raise RuntimeError(f"all {failed} requests failed; {args.output} was left untouched.")
         payload = {
             "schemaVersion": 1,
             "fetchedAt": datetime.now(SEOUL).isoformat(timespec="seconds"),
@@ -423,7 +515,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Failed to update menus: {error}", file=sys.stderr)
         return 1
 
-    print(f"Updated {len(days)} days in {args.output}")
+    note = f" ({failed} of {fetched + failed} requests failed; see warnings)" if failed else ""
+    print(f"Updated {len(days)} days in {args.output}{note}")
     return 0
 
 

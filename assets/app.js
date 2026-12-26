@@ -291,7 +291,7 @@ function render() {
   }
   for (const [selector, base] of [
     ["#cooperative-source", "https://snuco.snu.ac.kr/foodmenu/"],
-    ["#dormitory-source", "https://snudorm.snu.ac.kr/foodmenu/"],
+    ["#dormitory-source", "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/"],
   ]) {
     const source = new URL(base);
     source.searchParams.set("date", context.date);
