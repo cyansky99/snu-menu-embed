@@ -330,10 +330,12 @@ def display_menu_text(restaurant: RestaurantMenu, meal: str) -> str:
                 lines.append(line)
         return "\n".join(lines).strip()
     if name == "학생회관식당":
-        return "\n".join(
+        text = "\n".join(
             line for line in text.splitlines()
             if not line.lstrip().startswith("※")
         ).strip()
+        # The page then shows "메뉴 정보 없음", as for any meal without a menu.
+        return "" if re.fullmatch(r"방학\s*중\s*휴무", text) else text
     if operating_hours(restaurant, meal):
         return "\n".join(line for line in text.splitlines()
                          if not OPERATING_HOURS_LINE.match(line)

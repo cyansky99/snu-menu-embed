@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T18:42:10+09:00",
+  "fetchedAt": "2026-12-26T18:43:16+09:00",
   "days": {
     "2026-12-25": {
       "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-25&orderby=DESC",
@@ -237,9 +237,9 @@
         {
           "name": "학생회관식당",
           "meals": {
-            "breakfast": "방학 중 휴무",
-            "lunch": "방학 중 휴무",
-            "dinner": "방학 중 휴무"
+            "breakfast": "",
+            "lunch": "",
+            "dinner": ""
           },
           "hours": {
             "breakfast": "",
