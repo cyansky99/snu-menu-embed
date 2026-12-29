@@ -1,273 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-29T16:48:06+09:00",
+  "fetchedAt": "2026-12-30T02:38:06+09:00",
   "days": {
-    "2026-12-28": {
-      "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC",
-      "sources": {
-        "cooperative": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC",
-        "dormitory": "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/?date=2026-12-28&orderby=DESC"
-      },
-      "restaurants": [
-        {
-          "name": "학생회관식당",
-          "meals": {
-            "breakfast": "쇠고기미역죽 : 3,000원",
-            "lunch": "목살슬라이스덮밥 : 6,000원\n육개장 : 3,000원",
-            "dinner": "크리미어니언치킨 : 6,000원\n순두부찌개(#) : 3,000원"
-          },
-          "hours": {
-            "breakfast": "08:00 – 09:30",
-            "lunch": "11:00 – 14:00",
-            "dinner": "17:00 – 19:00"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "자하연식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "불고기비빔밥&청국장찌개 : 6,500원\n뚝배기추어탕(#) : 13,000원\n차돌버터솥밥&명란무침 : 14,000원\n<세미뷔페>\n메추리알장조림\n배도라지무침\n그린샐러드\n열무된장국\n후식",
-            "dinner": "직화제육덮밥 : 6,000원"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "",
-            "dinner": ""
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [
-              {
-                "name": "2층",
-                "menu": "불고기비빔밥&청국장찌개 : 6,500원",
-                "hours": "11:30 – 14:00",
-                "accessHours": []
-              },
-              {
-                "name": "3층",
-                "menu": "뚝배기추어탕(#) : 13,000원\n차돌버터솥밥&명란무침 : 14,000원\n<세미뷔페>\n메추리알장조림\n배도라지무침\n그린샐러드\n열무된장국\n후식",
-                "hours": "11:30 – 14:00",
-                "accessHours": []
-              }
-            ],
-            "dinner": [
-              {
-                "name": "2층",
-                "menu": "직화제육덮밥 : 6,000원",
-                "hours": "17:00 – 18:30",
-                "accessHours": []
-              },
-              {
-                "name": "3층",
-                "menu": "",
-                "hours": "",
-                "accessHours": []
-              }
-            ]
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "예술계식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "<A코너>베이컨알리오올리오, 돈까스*소스, 단호박고구마샐러드 : 6,500원\n<C코너>셀프라면, 밥, 김치 : 3,000원",
-            "dinner": "새우튀김하이라이스, 들기름막국수, 게맛살새송이볶음 : 6,000원"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:30 – 13:30",
-            "dinner": "17:00 – 18:30"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [
-              {
-                "name": "A코너",
-                "menu": "베이컨알리오올리오, 돈까스*소스, 단호박고구마샐러드 : 6,500원",
-                "hours": "",
-                "accessHours": []
-              },
-              {
-                "name": "C코너",
-                "menu": "셀프라면, 밥, 김치 : 3,000원",
-                "hours": "11:30 – 13:30",
-                "accessHours": []
-              }
-            ],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "두레미담",
-          "meals": {
-            "breakfast": "",
-            "lunch": "<셀프코너> 7,700원\n잡곡밥\n육짬뽕탕\n묵은지닭볶음탕\n넙적너비아니구이\n어묵듬뿍떡볶이\n고춧잎무침\n그린샐러드\n오늘의차",
-            "dinner": "<셀프코너> 7,700원\n스팸김치볶음밥\n맑은콩나물국\n간장제육볶음\n교자만두튀김\n도시락김\n길쭉이보리과자\n깍두기\n그린샐러드\n오늘의차"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:00 – 14:00",
-            "dinner": "17:00 – 19:00"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "동원관식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "치즈돈까스&미니잔치국수 : 6,500원",
-            "dinner": ""
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:00 – 14:00",
-            "dinner": ""
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "기숙사식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "해물짬뽕수제비(#) : 6,000원",
-            "dinner": "파채불고기 : 6,000원"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:30 – 13:30",
-            "dinner": "17:30 – 19:00"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "3식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "해물순두부찌개 : 5,500원\n옛날통닭 : 6,000원",
-            "dinner": ""
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:00 – 14:00",
-            "dinner": ""
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "302동식당",
-          "meals": {
-            "breakfast": "",
-            "lunch": "<뷔페> 6,500원\n핫커리&치킨까스\n꼬치없는소떡소떡\n단호박범벅\n오복채무침\n어묵국\n그린샐러드&오늘의차",
-            "dinner": "<뷔페> 6,500원\n제육콩나물찜\n생선까스\n버터콘치즈\n줄기미역볶음\n배추된장국\n그린샐러드&오늘의차"
-          },
-          "hours": {
-            "breakfast": "",
-            "lunch": "11:30 – 13:30",
-            "dinner": "17:00 – 18:30"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "301동식당",
-          "meals": {
-            "breakfast": "<천원의아침밥>\n마파두부컵밥&두유 : 1,000원\n삼각김밥&바나나&바람떡&두유: 1,000원\n즉석떡국OR즉석라면: 1,000원",
-            "lunch": "<식사>\n훈제오리블랙빈볶음밥&떡볶이 : 6,500원\n(뚝)콩나물제육불고기&계란찜: 6,500원\n※ 운영시간 11:30~13:30\n<TAKE-OUT>\n닭가슴살큐브샐러드 : 5,500원\n헬스팩 : 6,000원\n※ 운영시간 : 10:30~16:00\n<301동1층 교직원전용식당>\n차돌짬뽕&고추잡채&꽃빵: 9,000원\n※ 교직원이용시간 : 11:30~12:15\n※ 학생 및 대학원생 이용시간 12:15~13:30",
-            "dinner": ""
-          },
-          "hours": {
-            "breakfast": "08:20 – 소진 시",
-            "lunch": "",
-            "dinner": ""
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [
-              {
-                "name": "식사",
-                "menu": "훈제오리블랙빈볶음밥&떡볶이 : 6,500원\n(뚝)콩나물제육불고기&계란찜: 6,500원",
-                "hours": "11:30 – 13:30",
-                "accessHours": []
-              },
-              {
-                "name": "테이크아웃",
-                "menu": "닭가슴살큐브샐러드 : 5,500원\n헬스팩 : 6,000원",
-                "hours": "10:30 – 16:00",
-                "accessHours": []
-              },
-              {
-                "name": "1층 교직원식당",
-                "menu": "차돌짬뽕&고추잡채&꽃빵: 9,000원",
-                "hours": "",
-                "accessHours": [
-                  {
-                    "label": "교직원",
-                    "hours": "11:30 – 12:15"
-                  },
-                  {
-                    "label": "학생 및 대학원생",
-                    "hours": "12:15 – 13:30"
-                  }
-                ]
-              }
-            ],
-            "dinner": []
-          },
-          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-28&orderby=DESC"
-        },
-        {
-          "name": "아워홈",
-          "meals": {
-            "breakfast": "세미양식뷔페 : 5,000원\n단호박스프/수제비국\n고기산적조림\n계란후라이\n토스트\n씨리얼\n흰우유/두유\n그린샐러드",
-            "lunch": "특설렁탕*소면사리&두부양념조림 : 6,000원\n차돌깍두기볶음밥*김가루&생선까스 : 6,000원\n잇템) 씨앗호떡 : 2,000원",
-            "dinner": "숯불바베큐치밥&치즈카츠 : 6,000원\n잇템) 포테이토핫도그 : 3,000원"
-          },
-          "hours": {
-            "breakfast": "08:00 – 09:30",
-            "lunch": "11:30 – 13:30",
-            "dinner": "17:30 – 19:30"
-          },
-          "sections": {
-            "breakfast": [],
-            "lunch": [],
-            "dinner": []
-          },
-          "source": "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/?date=2026-12-28&orderby=DESC"
-        }
-      ]
-    },
     "2026-12-29": {
       "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-29&orderby=DESC",
       "sources": {
@@ -797,6 +531,272 @@
             "dinner": []
           },
           "source": "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/?date=2026-12-30&orderby=DESC"
+        }
+      ]
+    },
+    "2026-12-31": {
+      "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC",
+      "sources": {
+        "cooperative": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC",
+        "dormitory": "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/?date=2026-12-31&orderby=DESC"
+      },
+      "restaurants": [
+        {
+          "name": "학생회관식당",
+          "meals": {
+            "breakfast": "떡국(#) : 3,000원",
+            "lunch": "목살김치찌개 : 6,000원\n뿌리채소영양밥&양념장(#) : 3,000원",
+            "dinner": "설렁탕 : 3,000원"
+          },
+          "hours": {
+            "breakfast": "08:00 – 09:30",
+            "lunch": "11:00 – 14:00",
+            "dinner": "17:00 – 19:00"
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "자하연식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "쇠고기카레라이스 : 5,500원\n김치콩비지찌개 : 12,000원\n곤드레영양밥(#) : 12,000원\n<세미뷔페>\n닭갈비\n시금치나물\n그린샐러드\n열무된장국\n후식",
+            "dinner": "종무식(휴관)"
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "",
+            "dinner": ""
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [
+              {
+                "name": "2층",
+                "menu": "쇠고기카레라이스 : 5,500원",
+                "hours": "11:30 – 14:00",
+                "accessHours": []
+              },
+              {
+                "name": "3층",
+                "menu": "김치콩비지찌개 : 12,000원\n곤드레영양밥(#) : 12,000원\n<세미뷔페>\n닭갈비\n시금치나물\n그린샐러드\n열무된장국\n후식",
+                "hours": "11:30 – 14:00",
+                "accessHours": []
+              }
+            ],
+            "dinner": [
+              {
+                "name": "2층",
+                "menu": "종무식(휴관)",
+                "hours": "",
+                "accessHours": []
+              },
+              {
+                "name": "3층",
+                "menu": "",
+                "hours": "",
+                "accessHours": []
+              }
+            ]
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "예술계식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "<A코너>철판)고깃집마무리볶음밥, 단호박튀김, 어묵볶음 : 6,000원\n<C코너>셀프라면, 밥, 김치 : 3,000원",
+            "dinner": "치즈라면, 고추장비엔나볶음, 순두부*오리엔탈 : 6,000원"
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:30 – 13:30",
+            "dinner": "17:00 – 18:30"
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [
+              {
+                "name": "A코너",
+                "menu": "철판)고깃집마무리볶음밥, 단호박튀김, 어묵볶음 : 6,000원",
+                "hours": "",
+                "accessHours": []
+              },
+              {
+                "name": "C코너",
+                "menu": "셀프라면, 밥, 김치 : 3,000원",
+                "hours": "11:30 – 13:30",
+                "accessHours": []
+              }
+            ],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "두레미담",
+          "meals": {
+            "breakfast": "",
+            "lunch": "<셀프코너> 7,700원\n잡곡밥\n꽃게매운탕\n단짠버섯돈육찜\n해물커틀렛*타르타르소스\n버터치킨카레라이스\n콩자반\n포기김치\n그린샐러드\n오늘의차",
+            "dinner": "<셀프코너> 7,700원\n잡곡밥\n콘스프\n크리미어니언순살치킨\n볼로네제치즈파스타\n모듬피클\n배스킨쫀떡궁합파이\n깍두기\n그린샐러드\n오늘의차"
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:00 – 14:00",
+            "dinner": "17:00 – 19:00"
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "동원관식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "사골떡만두국 : 6,000원",
+            "dinner": ""
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:00 – 14:00",
+            "dinner": ""
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "기숙사식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "쇠고기카레라이스 : 6,000원",
+            "dinner": "제육감자고추장찌개 : 6,000원"
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:30 – 13:30",
+            "dinner": "17:30 – 19:00"
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "3식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "쇠고기장조림버터비빔밥&양념떡꼬치 : 6,000원\n제육김치두루치기&온두부 : 6,000원",
+            "dinner": ""
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:00 – 14:00",
+            "dinner": ""
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "302동식당",
+          "meals": {
+            "breakfast": "",
+            "lunch": "<뷔페> 6,500원\n소고기샤브전골\n등심돈까스\n도토리묵채소무침\n명엽채아몬드볶음\n무말랭이무침\n그린샐러드&오늘의차",
+            "dinner": "종무식(휴관)"
+          },
+          "hours": {
+            "breakfast": "",
+            "lunch": "11:30 – 13:30",
+            "dinner": ""
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "301동식당",
+          "meals": {
+            "breakfast": "<천원의아침밥>\n베이컨김치후라이컵밥&두유 : 1,000원\n삼각김밥&2구반숙란&두유: 1,000원\n즉석떡국OR즉석라면: 1,000원",
+            "lunch": "<식사>\n안동찜닭덮밥&고구마크로켓: 6,500원\n※ 운영시간 11:30~13:30\n<TAKE-OUT>\n베이컨감자샐러드 : 5,500원\n헬스팩 : 6,000원\n※ 운영시간 : 10:30~16:00\n<301동1층 교직원전용식당>\n돈가스김치나베&갈비만두찜: 9,000원\n※ 교직원이용시간 : 11:30~12:15\n※ 학생 및 대학원생 이용시간 12:15~13:30",
+            "dinner": ""
+          },
+          "hours": {
+            "breakfast": "08:20 – 소진 시",
+            "lunch": "",
+            "dinner": ""
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [
+              {
+                "name": "식사",
+                "menu": "안동찜닭덮밥&고구마크로켓: 6,500원",
+                "hours": "11:30 – 13:30",
+                "accessHours": []
+              },
+              {
+                "name": "테이크아웃",
+                "menu": "베이컨감자샐러드 : 5,500원\n헬스팩 : 6,000원",
+                "hours": "10:30 – 16:00",
+                "accessHours": []
+              },
+              {
+                "name": "1층 교직원식당",
+                "menu": "돈가스김치나베&갈비만두찜: 9,000원",
+                "hours": "",
+                "accessHours": [
+                  {
+                    "label": "교직원",
+                    "hours": "11:30 – 12:15"
+                  },
+                  {
+                    "label": "학생 및 대학원생",
+                    "hours": "12:15 – 13:30"
+                  }
+                ]
+              }
+            ],
+            "dinner": []
+          },
+          "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-31&orderby=DESC"
+        },
+        {
+          "name": "아워홈",
+          "meals": {
+            "breakfast": "세미양식뷔페 : 5,000원\n감자스프/누룽지탕\n잡채말이어묵깐풍\n삶은계란\n토스트\n씨리얼\n흰우유/두유\n그린샐러드",
+            "lunch": "돼지고기김치찌개*라면사리&계란말이 : 6,000원\n잇템) 순살햄후라이 : 2,000원",
+            "dinner": "어니언치킨까스&마카로니파인애플샐러드 : 6,000원\n잇템) 츄러스*초코소스 : 2,000원"
+          },
+          "hours": {
+            "breakfast": "08:00 – 09:30",
+            "lunch": "11:30 – 13:30",
+            "dinner": "17:30 – 19:30"
+          },
+          "sections": {
+            "breakfast": [],
+            "lunch": [],
+            "dinner": []
+          },
+          "source": "https://snudorm.snu.ac.kr/%EC%83%9D%ED%99%9C%EA%B4%80%EC%86%8C%EA%B0%9C/%EC%83%9D%ED%99%9C%EC%95%88%EB%82%B4/%EC%8B%9D%EB%8B%A8/?date=2026-12-31&orderby=DESC"
         }
       ]
     }
