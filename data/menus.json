@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-31T05:55:26+09:00",
+  "fetchedAt": "2026-12-31T16:32:20+09:00",
   "days": {
     "2026-12-30": {
       "source": "https://snuco.snu.ac.kr/foodmenu/?date=2026-12-30&orderby=DESC",
@@ -414,12 +414,12 @@
           "meals": {
             "breakfast": "",
             "lunch": "쇠고기카레라이스 : 6,000원",
-            "dinner": "제육감자고추장찌개 : 6,000원"
+            "dinner": "제육감자고추장찌개 : 5,500"
           },
           "hours": {
             "breakfast": "",
             "lunch": "11:30 – 13:30",
-            "dinner": "17:30 – 19:00"
+            "dinner": ""
           },
           "sections": {
             "breakfast": [],
